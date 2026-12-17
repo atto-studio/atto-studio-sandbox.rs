@@ -16,6 +16,14 @@ Enforces capabilities at execution boundaries; deny by default.
 - Resource limits and cancellation
 - Symlink escape defense and audit records
 
+## Security and correctness requirements
+
+Enforce authorization at the OS execution boundary; canonicalize paths and defend against symlink races, subprocess escape and unauthorized network access. Unsupported isolation must fail closed.
+
+## Qualification criteria
+
+Test traversal, symlink swaps, child processes, resource exhaustion and cancellation. Record exact revisions, commands, platform and actual outcomes. Unexecuted checks remain NOT_EXECUTED.
+
 ## First implementation milestone
 
 Negative tests deny traversal, unauthorized network and subprocess escape.
@@ -39,4 +47,4 @@ Local-first, model-independent, explicit permissions, bounded resources, recover
 
 ## Contributing
 
-Use focused pull requests with tests and documented limitations. Do not claim support without execution evidence. Licensing and contribution policies will be established separately.
+Use focused pull requests with tests and documented limitations. Do not claim support without execution evidence. Licensing and contribution policies will be established separately. Public visibility is not a license grant. Report suspected vulnerabilities privately to maintainers; a dedicated disclosure channel is pending. Never commit credentials or private source.
