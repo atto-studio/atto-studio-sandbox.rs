@@ -4,7 +4,11 @@ Secure tool execution for [Atto Studio](https://github.com/atto-studio), a nativ
 
 ## Status
 
-Design and bootstrap phase. The capabilities below are planned, not implemented or verified. No production release or passing CI is claimed.
+**Rust prototype.** The trusted host can bind a single-use approval to an exact document, revision and replacement. This library provides no OS sandbox or authentication. The broader capabilities and acceptance criteria below remain design goals.
+
+## Local checks
+
+With stable Rust and Cargo installed, run `cargo test --offline --all-targets` from the repository root. The initial tests use only the standard library.
 
 ## Scope and ownership
 
