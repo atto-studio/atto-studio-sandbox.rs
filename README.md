@@ -4,7 +4,7 @@ Secure tool execution for [Atto Studio](https://github.com/atto-studio), a nativ
 
 ## Status
 
-> Status: local hardened scaffold of deny-by-default tool execution policy, path safety, argv-only subprocesses and audit logging. Nothing is published; remote CI and non-host platforms are NOT_EXECUTED.
+> Status: local hardened scaffold of deny-by-default tool execution policy, path safety, argv-only subprocesses and audit logging. Nothing is published; Linux CI passed on GitHub Actions; Windows and other non-host platforms are NOT_EXECUTED.
 
 ## Implementation status
 
@@ -38,14 +38,14 @@ cargo test --all-targets --all-features
 | Formatting: `cargo fmt --all -- --check` | VERIFIED (pass) |
 | Lints: `cargo clippy --all-targets --all-features -- -D warnings` | VERIFIED (pass) |
 | Tests: `cargo test --all-targets --all-features` | VERIFIED (17 passed, 0 failed) |
-| GitHub Actions CI on remote runners | NOT_EXECUTED (workflow added; no remote run observed at verification time) |
-| Linux and Windows builds/tests | NOT_EXECUTED (not run) |
+| GitHub Actions CI on `ubuntu-latest` | VERIFIED (run 50700545852 passed for revision `1ed19e354d504ff4303f46ff24a6ebc3fc862c1d`) |
+| Windows builds/tests | NOT_EXECUTED (no Windows runner configured) |
 
 ## Known limitations and non-claims
 
 - OS-level network interception and syscall-level child-process confinement are not implemented; logical gates are enforced by this crate's API only.
 - Container/seatbelt/landlock integration and hostile-code escape testing are NOT_EXECUTED.
-- Linux and Windows behavior and remote GitHub Actions CI are NOT_EXECUTED.
+- Linux CI passed on GitHub Actions; Windows behavior is NOT_EXECUTED.
 
 
 ## Scope and ownership
