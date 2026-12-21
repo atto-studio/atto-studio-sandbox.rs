@@ -4,7 +4,48 @@ Secure tool execution for [Atto Studio](https://github.com/atto-studio), a nativ
 
 ## Status
 
-Design and bootstrap phase. The capabilities below are planned, not implemented or verified. No production release or passing CI is claimed.
+> Status: local hardened scaffold of deny-by-default tool execution policy, path safety, argv-only subprocesses and audit logging. Nothing is published; remote CI and non-host platforms are NOT_EXECUTED.
+
+## Implementation status
+
+- Deny-by-default capability policy with reason-coded denials.
+- Canonical path and symlink-escape checks before filesystem access; atomic file writes.
+- Argv-only subprocess execution against an explicit allowlist with bounded wall time and captured stdout/stderr.
+- Logical network allowlist gate and append-only audit records for decisions.
+
+## Build and test
+
+Use a current stable Rust toolchain (verified with rustc/cargo 1.98.0):
+
+```sh
+cargo fmt --all -- --check
+cargo clippy --all-targets --all-features -- -D warnings
+cargo test --all-targets --all-features
+```
+
+## Verification record
+
+- Date: 2026-12-20
+- Platform: macOS 26.6.2 arm64 (Apple Silicon)
+- Toolchain: rustc 1.98.0 (88d9e12ae 2026-08-18), cargo 1.98.0 (797e8a9bc 2026-08-05)
+- Implementation revision: `e0b55590424a7eeec146d947805d6a76c23fe490` (this README status update is the following documentation-only commit)
+- Source audit: no `LICENSE` file added (licensing pending); `#![forbid(unsafe_code)]`; crate lints deny `clippy::all` and `missing_docs`; shell-interpolation greps clean; `src` has no `unwrap`/`expect` (test code uses `expect` only in tests).
+- Evidence labels: `VERIFIED` = command executed locally with the stated outcome; `FAILED` = executed and failed (none at final verification); `NOT_EXECUTED` = not run or not available.
+
+| Check | Outcome |
+| --- | --- |
+| Formatting: `cargo fmt --all -- --check` | VERIFIED (pass) |
+| Lints: `cargo clippy --all-targets --all-features -- -D warnings` | VERIFIED (pass) |
+| Tests: `cargo test --all-targets --all-features` | VERIFIED (16 passed, 0 failed) |
+| GitHub Actions CI on remote runners | NOT_EXECUTED (workflow added; no remote run observed at verification time) |
+| Linux and Windows builds/tests | NOT_EXECUTED (not run) |
+
+## Known limitations and non-claims
+
+- OS-level network interception and syscall-level child-process confinement are not implemented; logical gates are enforced by this crate's API only.
+- Container/seatbelt/landlock integration and hostile-code escape testing are NOT_EXECUTED.
+- Linux and Windows behavior and remote GitHub Actions CI are NOT_EXECUTED.
+
 
 ## Scope and ownership
 
