@@ -29,7 +29,7 @@ cargo test --all-targets --all-features
 - Date: 2026-12-20
 - Platform: macOS 26.6.2 arm64 (Apple Silicon)
 - Toolchain: rustc 1.98.0 (88d9e12ae 2026-08-18), cargo 1.98.0 (797e8a9bc 2026-08-05)
-- Implementation revision: `e0b55590424a7eeec146d947805d6a76c23fe490` (this README status update is the following documentation-only commit)
+- Implementation revision: `288ccee711cd127b003cbc68512031ab3a58be5f` (this README status update is the following documentation-only commit)
 - Source audit: no `LICENSE` file added (licensing pending); `#![forbid(unsafe_code)]`; crate lints deny `clippy::all` and `missing_docs`; shell-interpolation greps clean; `src` has no `unwrap`/`expect` (test code uses `expect` only in tests).
 - Evidence labels: `VERIFIED` = command executed locally with the stated outcome; `FAILED` = executed and failed (none at final verification); `NOT_EXECUTED` = not run or not available.
 
@@ -37,7 +37,7 @@ cargo test --all-targets --all-features
 | --- | --- |
 | Formatting: `cargo fmt --all -- --check` | VERIFIED (pass) |
 | Lints: `cargo clippy --all-targets --all-features -- -D warnings` | VERIFIED (pass) |
-| Tests: `cargo test --all-targets --all-features` | VERIFIED (16 passed, 0 failed) |
+| Tests: `cargo test --all-targets --all-features` | VERIFIED (17 passed, 0 failed) |
 | GitHub Actions CI on remote runners | NOT_EXECUTED (workflow added; no remote run observed at verification time) |
 | Linux and Windows builds/tests | NOT_EXECUTED (not run) |
 
