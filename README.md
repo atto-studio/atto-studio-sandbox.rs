@@ -9,6 +9,7 @@ Secure tool execution for [Atto Studio](https://github.com/atto-studio), a nativ
 ## Implementation status
 
 - Deny-by-default capability policy with reason-coded denials.
+- Compatibility `Approval` token from the earlier prototype contract: single-use and bound to the exact document, revision and replacement text.
 - Canonical path and symlink-escape checks before filesystem access; atomic file writes.
 - Argv-only subprocess execution against an explicit allowlist with bounded wall time and captured stdout/stderr.
 - Logical network allowlist gate and append-only audit records for decisions.

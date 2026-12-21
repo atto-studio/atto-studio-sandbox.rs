@@ -416,3 +416,12 @@ fn error_codes_are_stable() {
         "unsupported_platform"
     );
 }
+
+#[test]
+fn prototype_approval_is_bound_to_reviewed_text() {
+    let grant = || atto_studio_sandbox::Approval::reviewed(1, 2, "accepted".into());
+    assert!(grant().consume(1, 2, "accepted"));
+    assert!(!grant().consume(1, 3, "accepted"));
+    assert!(!grant().consume(1, 2, "changed"));
+    assert!(!grant().consume(2, 2, "accepted"));
+}

@@ -29,6 +29,34 @@ pub const MAX_ARG_BYTES: usize = 4_096;
 /// Maximum wall-clock milliseconds.
 pub const MAX_WALL_MS: u64 = 600_000;
 
+/// Host-supplied permission for one in-memory edit retained from the earlier
+/// prototype contract. This binds an approval to exact document, revision and
+/// replacement text; it is not OS isolation.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Approval {
+    document: u64,
+    revision: u64,
+    text: String,
+}
+
+impl Approval {
+    /// Create a single-use approval reviewed by the trusted host.
+    #[must_use]
+    pub fn reviewed(document: u64, revision: u64, text: String) -> Self {
+        Self {
+            document,
+            revision,
+            text,
+        }
+    }
+
+    /// Consume the approval, returning true only for the reviewed edit.
+    #[must_use]
+    pub fn consume(self, document: u64, revision: u64, text: &str) -> bool {
+        self.document == document && self.revision == revision && self.text == text
+    }
+}
+
 /// Cancellation token shared with running tools.
 #[derive(Debug, Clone, Default)]
 pub struct CancelToken {
