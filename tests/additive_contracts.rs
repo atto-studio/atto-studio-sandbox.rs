@@ -56,7 +56,10 @@ fn allowed_root_reads_and_rejects_traversal() {
     let dir = temp_dir("read");
     std::fs::write(dir.join("file.txt"), b"hello").expect("write");
     let policy = SandboxPolicy::deny_all().allow_read(PathRoot::new(&dir).expect("root"));
-    assert_eq!(policy.read_file(Path::new("file.txt")).expect("read"), b"hello");
+    assert_eq!(
+        policy.read_file(Path::new("file.txt")).expect("read"),
+        b"hello"
+    );
     assert!(policy.read_file(Path::new("../file.txt")).is_err());
     assert!(policy.read_file(Path::new("/etc/passwd")).is_err());
     assert!(policy.read_file(Path::new("missing.txt")).is_err());
@@ -66,8 +69,13 @@ fn allowed_root_reads_and_rejects_traversal() {
 fn write_root_round_trips_and_limits_validate() {
     let dir = temp_dir("write");
     let policy = SandboxPolicy::deny_all().allow_write(PathRoot::new(&dir).expect("root"));
-    policy.write_file(Path::new("out.txt"), b"written").expect("write");
-    assert_eq!(std::fs::read(dir.join("out.txt")).expect("read"), b"written");
+    policy
+        .write_file(Path::new("out.txt"), b"written")
+        .expect("write");
+    assert_eq!(
+        std::fs::read(dir.join("out.txt")).expect("read"),
+        b"written"
+    );
     assert!(policy.write_file(Path::new("../escape.txt"), b"x").is_err());
     assert!(SandboxPolicy::deny_all()
         .with_limits(ResourceLimits {
@@ -91,7 +99,9 @@ fn program_rules_and_net_policy_are_explicit() {
             hosts: vec!["example.com".to_string()],
         })
         .expect("net");
-    policy.authorize_host("EXAMPLE.com").expect("case-insensitive");
+    policy
+        .authorize_host("EXAMPLE.com")
+        .expect("case-insensitive");
     assert!(policy.authorize_host("other.example").is_err());
 }
 
