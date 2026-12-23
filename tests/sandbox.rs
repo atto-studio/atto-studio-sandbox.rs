@@ -1,8 +1,10 @@
 //! Tests for the deny-by-default sandbox.
 
+#[cfg(unix)]
+use atto_studio_sandbox::CancelToken;
 use atto_studio_sandbox::{
-    AuditLog, CancelToken, Decision, NetPolicy, PathRoot, ProgramRule, ResourceLimits,
-    SandboxError, SandboxPolicy,
+    AuditLog, Decision, NetPolicy, PathRoot, ProgramRule, ResourceLimits, SandboxError,
+    SandboxPolicy,
 };
 use std::path::{Path, PathBuf};
 
