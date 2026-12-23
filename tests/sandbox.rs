@@ -54,6 +54,7 @@ fn deny_all_denies_everything() {
     std::fs::remove_dir_all(&dir).ok();
 }
 
+#[cfg(unix)]
 #[test]
 fn reads_are_confined_to_the_root() {
     let dir = temp_dir("reads");
