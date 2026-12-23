@@ -1,8 +1,10 @@
 //! Tests for the deny-by-default sandbox.
 
+#[cfg(unix)]
+use atto_studio_sandbox::CancelToken;
 use atto_studio_sandbox::{
-    AuditLog, CancelToken, Decision, NetPolicy, PathRoot, ProgramRule, ResourceLimits,
-    SandboxError, SandboxPolicy,
+    AuditLog, Decision, NetPolicy, PathRoot, ProgramRule, ResourceLimits, SandboxError,
+    SandboxPolicy,
 };
 use std::path::{Path, PathBuf};
 
@@ -52,6 +54,7 @@ fn deny_all_denies_everything() {
     std::fs::remove_dir_all(&dir).ok();
 }
 
+#[cfg(unix)]
 #[test]
 fn reads_are_confined_to_the_root() {
     let dir = temp_dir("reads");

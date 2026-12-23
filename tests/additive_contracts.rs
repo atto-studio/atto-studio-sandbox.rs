@@ -51,6 +51,7 @@ fn deny_all_policy_denies_reads_and_network() {
     ));
 }
 
+#[cfg(unix)]
 #[test]
 fn allowed_root_reads_and_rejects_traversal() {
     let dir = temp_dir("read");
@@ -93,6 +94,9 @@ fn write_root_round_trips_and_limits_validate() {
 #[test]
 fn program_rules_and_net_policy_are_explicit() {
     assert!(ProgramRule::new("relative").is_err());
+    #[cfg(windows)]
+    assert!(ProgramRule::new(r"C:\Windows\System32\cmd.exe").is_ok());
+    #[cfg(not(windows))]
     assert!(ProgramRule::new("/usr/bin/true").is_ok());
     let policy = SandboxPolicy::deny_all()
         .with_net(NetPolicy::AllowHosts {
