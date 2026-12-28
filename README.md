@@ -4,11 +4,49 @@ Secure tool execution for [Atto Studio](https://github.com/atto-studio), a nativ
 
 ## Status
 
-**Rust prototype.** The trusted host can bind a single-use approval to an exact document, revision and replacement. This library provides no OS sandbox or authentication. The broader capabilities and acceptance criteria below remain design goals.
+> Status: local hardened scaffold of deny-by-default tool execution policy, path safety, argv-only subprocesses and audit logging. Nothing is published; Linux CI passed on GitHub Actions; Windows and other non-host platforms are NOT_EXECUTED.
 
-## Local checks
+## Implementation status
 
-With stable Rust and Cargo installed, run `cargo test --offline --all-targets` from the repository root. The initial tests use only the standard library.
+- Deny-by-default capability policy with reason-coded denials.
+- Compatibility `Approval` token from the earlier prototype contract: single-use and bound to the exact document, revision and replacement text.
+- Canonical path and symlink-escape checks before filesystem access; atomic file writes.
+- Argv-only subprocess execution against an explicit allowlist with bounded wall time and captured stdout/stderr.
+- Logical network allowlist gate and append-only audit records for decisions.
+
+## Build and test
+
+Use a current stable Rust toolchain (verified with rustc/cargo 1.98.0):
+
+```sh
+cargo fmt --all -- --check
+cargo clippy --all-targets --all-features -- -D warnings
+cargo test --all-targets --all-features
+```
+
+## Verification record
+
+- Date: 2026-12-20
+- Platform: macOS 26.6.2 arm64 (Apple Silicon)
+- Toolchain: rustc 1.98.0 (88d9e12ae 2026-08-18), cargo 1.98.0 (797e8a9bc 2026-08-05)
+- Implementation revision: `288ccee711cd127b003cbc68512031ab3a58be5f` (this README status update is the following documentation-only commit)
+- Source audit: no `LICENSE` file added (licensing pending); `#![forbid(unsafe_code)]`; crate lints deny `clippy::all` and `missing_docs`; shell-interpolation greps clean; `src` has no `unwrap`/`expect` (test code uses `expect` only in tests).
+- Evidence labels: `VERIFIED` = command executed locally with the stated outcome; `FAILED` = executed and failed (none at final verification); `NOT_EXECUTED` = not run or not available.
+
+| Check | Outcome |
+| --- | --- |
+| Formatting: `cargo fmt --all -- --check` | VERIFIED (pass) |
+| Lints: `cargo clippy --all-targets --all-features -- -D warnings` | VERIFIED (pass) |
+| Tests: `cargo test --all-targets --all-features` | VERIFIED (17 passed, 0 failed) |
+| GitHub Actions CI on `ubuntu-latest` | VERIFIED (run 50700545852 passed for revision `1ed19e354d504ff4303f46ff24a6ebc3fc862c1d`) |
+| Windows builds/tests | NOT_EXECUTED (no Windows runner configured) |
+
+## Known limitations and non-claims
+
+- OS-level network interception and syscall-level child-process confinement are not implemented; logical gates are enforced by this crate's API only.
+- Container/seatbelt/landlock integration and hostile-code escape testing are NOT_EXECUTED.
+- Linux CI passed on GitHub Actions; Windows behavior is NOT_EXECUTED.
+
 
 ## Scope and ownership
 

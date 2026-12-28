@@ -80,6 +80,9 @@ fn a_near_miss_on_any_axis_is_refused() {
         (ref_doc, ref_rev, ""),
     ] {
         let g = Approval::reviewed(ref_doc, ref_rev, ref_text.to_owned());
-        assert!(!g.consume(doc, rev, text), "near miss ({doc}, {rev}, {text:?}) must be refused");
+        assert!(
+            !g.consume(doc, rev, text),
+            "near miss ({doc}, {rev}, {text:?}) must be refused"
+        );
     }
 }
